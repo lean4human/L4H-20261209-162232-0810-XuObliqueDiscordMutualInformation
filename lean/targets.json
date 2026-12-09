@@ -9,5 +9,33 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-162232-0810-XuObliqueDiscordMutualInformation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does every normalized oblique operation on subsystem $A$ weakly decrease the mutual information of a finite-dimensional bipartite quantum state $\\rho^{AB}$? Xu’s conjecture is\n$$\nI(\\rho^{AB})\\ge I(\\Phi_A(\\rho^{AB}))\n$$\n\nThe quantifiers range over all finite local dimensions, all normalized bases and their duals on $A$, and all density states on $A\\otimes B$.\n\nHere $I(\\sigma)=S(\\operatorname{tr}_B\\sigma)+S(\\operatorname{tr}_A\\sigma)-S(\\sigma)$ and $S(\\sigma)=-\\operatorname{tr}(\\sigma\\log_2\\sigma)$, with zero eigenvalues contributing zero. For $K_i=|v_i\\rangle\\langle w_i|\\otimes I_B$, the operation of Eq. (13) is\n$$\n\\Phi_A(\\rho^{AB})=\n\\frac{\\sum_i K_i\\rho^{AB}K_i^\\dagger}\n     {\\operatorname{tr}_B\\!\\left[\\sum_i(\\langle w_i|\\otimes I_B)\\rho^{AB}(|w_i\\rangle\\otimes I_B)\\right]}\n$$",
+          "title": "Xu’s oblique-discord conjecture on mutual information",
+          "value": "The inequality would give universal nonnegativity of the proposed information-theoretic oblique discord in Eq. (21) by making every loss term nonnegative. The fixed two-qubit counterexample shows that normalization in Eq. (13) can increase mutual information, giving a strictly negative loss term."
+        },
+        "zh": {
+          "statement": "对任意有限维双体量子态 $\\rho^{AB}$，在子系统 $A$ 上施加归一化斜基操作后，互信息是否总是不增？徐建伟的猜想是\n$$\nI(\\rho^{AB})\\ge I(\\Phi_A(\\rho^{AB}))\n$$\n\n量词遍及所有有限的局部维数、$A$ 上的所有归一化基及其对偶基、以及 $A\\otimes B$ 上的所有密度态。\n\n这里 $I(\\sigma)=S(\\operatorname{tr}_B\\sigma)+S(\\operatorname{tr}_A\\sigma)-S(\\sigma)$，且 $S(\\sigma)=-\\operatorname{tr}(\\sigma\\log_2\\sigma)$，零特征值对熵的贡献为零。记 $K_i=|v_i\\rangle\\langle w_i|\\otimes I_B$，原文式 (13) 的操作为\n$$\n\\Phi_A(\\rho^{AB})=\n\\frac{\\sum_i K_i\\rho^{AB}K_i^\\dagger}\n     {\\operatorname{tr}_B\\!\\left[\\sum_i(\\langle w_i|\\otimes I_B)\\rho^{AB}(|w_i\\rangle\\otimes I_B)\\right]}\n$$",
+          "title": "徐建伟的斜量子失谐互信息猜想",
+          "value": "若不等式成立，式 (21) 中每一项互信息损失都会非负，从而保证所提信息论斜量子失谐普遍非负。固定的双量子比特反例表明，式 (13) 的归一化操作可以增加互信息，使对应的损失项严格为负。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jianwei Xu"
+        ],
+        "locator": "§III, p. 3, Conjecture (22) immediately after Definition 4 and Eq. (21). The operation and its normalization are defined by Eq. (13) on p. 2. The first paragraph of §II and the text following Eq. (3), pp. 1–2, give the dimensions and entropy convention. §V, p. 3, repeats the conjecture as its second question.",
+        "path": "README.md",
+        "prior_credit": "Jianwei Xu posed Conjecture (22) in arXiv:1506.00404v1. TrureTuring’s fixed Lean declaration D5.S3.Quantum.Information.ObliqueDiscordMutualInformationRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the universal inequality with a two-qubit counterexample.",
+        "revision": "c02460adf6ebd7dd337335a19bfb51958a0c978f",
+        "sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b"
+      },
+      "state": "preparing",
+      "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
+    }
+  }
 }
