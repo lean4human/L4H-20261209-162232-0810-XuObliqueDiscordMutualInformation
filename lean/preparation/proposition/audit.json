@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension one, orthonormal bases and singular input matrices remain in scope. A trace-one state cannot occupy a zero-dimensional tensor product.",
+      "clause": "universal-inequality",
+      "conclusion": "Lines 68–69 write output mutual information ≤ input mutual information, which is the same inequality as Eq. (22) with its two sides reversed.",
+      "definitions": "The quantified operation is induced by a normalized basis with its biorthogonal dual. The compared real numbers are input and output quantum mutual information.",
+      "dependencies": "The quantified inequality uses the local definitions in Target.lean for the map and mutual information, with Mathlib supporting the matrix operations.",
+      "hypotheses": "The basis conditions are pointwise unit norm and pairwise duality. The input is positive semidefinite with trace one, and its normalizing trace is positive.",
+      "nonvacuity": "For local dimensions one, unit bases and the scalar matrix [1] give normalizer one, so the implications have an inhabited domain.",
+      "quantifiers": "Xu writes “for any” for both the operation and the input. The target universally binds both finite dimensions, the basis pair and the bipartite density state.",
+      "scope_and_credit": "Jianwei Xu raised Eq. (22) as a conjecture and restated it in §V. TrureTuring owns the later Lean refutation of the positive statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero-dimensional matrix algebras have trace zero. Trace one excludes them, while rank-deficient density matrices in positive dimensions remain admissible.",
+      "clause": "density-and-dimensions",
+      "conclusion": "This subtype supplies precisely the permitted input states for the Eq. (22) inequality and imposes no full-rank or separability condition.",
+      "definitions": "A positive element of the matrix C-star order is positive semidefinite. The subtype imposes positivity and matrix trace one on a complex matrix.",
+      "dependencies": "Mathlib provides CStarMatrix, MatrixOrder, the complex scalar field and the matrix trace used to define the state space.",
+      "hypotheses": "The paper takes finite complex local Hilbert spaces, represented in orthonormal coordinates by Fin nA and Fin nB. The state is a density matrix.",
+      "nonvacuity": "In positive dimensions a rank-one orthogonal projector onto a unit product vector satisfies both defining constraints for DensityState.",
+      "quantifiers": "The outer natural dimensions in lines 62–65 choose arbitrary finite complex spaces, and the input is quantified over all trace-one states on their product.",
+      "scope_and_credit": "The finite complex setting comes from Xu’s Section II. Section III applies the conjecture to arbitrary bipartite states in that setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An orthonormal basis with itself as its dual is allowed. A normalized nonorthogonal basis is allowed as long as the paired basis is its dual.",
+      "clause": "normalized-and-dual-bases",
+      "conclusion": "These conditions select precisely the normalized bases and duals used to define the operators in Eq. (13) and hence the family in Eq. (22).",
+      "definitions": "The conjugated dot products in Lean are the complex inner products ⟨vᵢ,vᵢ⟩ and ⟨vᵢ,wⱼ⟩. The conditional in the duality law is the Kronecker delta.",
+      "dependencies": "Module.Basis and the star-dot-product notation come from Mathlib. Lean uses zero-based Fin indexing for the same family of vectors.",
+      "hypotheses": "Only the primary basis vectors must have unit norm. The dual basis is determined by the pairings and can have nonunit vectors.",
+      "nonvacuity": "The standard coordinate basis with itself as dual satisfies both identities in every positive dimension. The domain also permits nonorthogonal examples.",
+      "quantifiers": "For each local dimension of A the target quantifies over two genuine bases. The side conditions quantify over every vector and every pair of indices.",
+      "scope_and_credit": "The normalized and dual basis conditions come from Xu’s paragraph defining the operation. The upstream ObliqueBasis record carries those same conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-eigenvalue term has its usual value zero. This handles singular density matrices and singular marginals without adding positive definiteness.",
+      "clause": "entropy-and-marginals",
+      "conclusion": "CFC.log gives the natural-log trace formula. The real trace equals the spectral sum of negative λ log λ and multiplies the base-two quantity by ln 2.",
+      "definitions": "Partial traces sum the diagonal index of the discarded subsystem. Mutual information is entropy of A plus entropy of B minus the joint entropy.",
+      "dependencies": "Mathlib supplies the finite matrix C-star algebra, functional calculus and trace. The two partial traces are explicitly defined by sums in the target.",
+      "hypotheses": "For a density state and its two marginals the matrices are positive semidefinite, so the entropy involves the nonnegative eigenvalues with their multiplicities.",
+      "nonvacuity": "Pure states lie in the state subtype. The formula applies to a pure joint state and to its potentially mixed partial traces.",
+      "quantifiers": "The entropy and marginal formulas apply to both density matrices in the comparison, for arbitrary finite dimensions of both subsystems.",
+      "scope_and_credit": "Xu states the mutual-information convention near Eqs. (3) and (21). The use of nats preserves Eq. (22), including equality and strict violation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bra sandwiches yield operators on B, encoded with a one-element first factor. The final component is scalar, and its imaginary part vanishes for a density input.",
+      "clause": "normalized-oblique-operation",
+      "conclusion": "The Kronecker identity, conjugate transpose and real inverse scalar in Lean together give exactly the normalized matrix Φ_A(ρ) of Eq. (13).",
+      "definitions": "The numerator uses each local outer product followed by its adjoint sandwich. The denominator traces the sum of dual-vector sandwiches over B.",
+      "dependencies": "Mathlib supplies vecMulVec, rectangular matrices, Kronecker products, adjoints and scalar multiplication. The target implements the specific finite sums.",
+      "hypotheses": "Unit norm of every primary vector makes the denominator equal to the trace of the raw output. The positive-trace guard permits field inversion.",
+      "nonvacuity": "On the orthonormal basis case the normalizer is one for all density states, furnishing admissible instances of the operation.",
+      "quantifiers": "The finite sum runs over the indices of the basis of subsystem A. The tensor factor on subsystem B is the identity for every summand.",
+      "scope_and_credit": "This operation is Xu’s Eq. (13), with the identity on B made explicit. The result is used in the Eq. (22) inequality as posed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The trace condition excludes empty joint spaces. For singular trace-one states a positive definite operator still has strictly positive expectation.",
+      "clause": "positive-normalizer-and-log-base",
+      "conclusion": "Strict positivity makes division well-defined, and multiplication by ln 2 preserves the comparison in Eq. (22) in either inequality direction.",
+      "definitions": "The denominator is the expectation of the lifted sum of dual-vector projectors. Base-two entropy converts to natural-log entropy by multiplication by ln 2.",
+      "dependencies": "The normalizer is the real part of the finite complex trace and the entropy is the real part of the natural-log trace in the target’s Mathlib definitions.",
+      "hypotheses": "The dual basis spans A, so the sum of its projectors is positive definite. Its tensor lift has positive expectation in a trace-one state, making the premise automatic.",
+      "nonvacuity": "With a standard orthonormal basis the lifted projector sum is the identity, yielding normalizer one even on singular trace-one density states.",
+      "quantifiers": "The positive normalizer premise is checked for each density input and paired basis. Both occurrences of mutual information use the same entropy convention.",
+      "scope_and_credit": "The positivity and log-base choices explicate the source domain and units. The audited obligation remains Xu’s full universally quantified inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1f7af064059fc6bbc0442ff6b1c2419c3538d7ac6a2f5a3e72337da3ded45164",
+  "repository": "lean4human/L4H-20261209-162232-0810-XuObliqueDiscordMutualInformation",
+  "reviewer_operation": "site-review-R731NqaUnK_NFnvOAPIlnXi05C80_fKJY-xnNKFAUbk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean account for the full Eq. (22) comparison and both universal quantifiers, the finite complex state space, the basis and duality conditions and the Eq. (13) normalization, the two partial-trace marginals, and the entropy convention. The positive denominator follows from the dual basis spanning the local space, and the base change preserves the comparison. Xu poses the claim in §III and repeats it in §V, whose two other questions have distinct scopes.",
+  "source_digest": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b",
+  "target_id": "proposition"
+}

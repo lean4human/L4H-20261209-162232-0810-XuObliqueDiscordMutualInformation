@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does every normalized oblique operation on subsystem $A$ weakly decrease the mutual information of a finite-dimensional bipartite quantum state $\\rho^{AB}$? Xu’s conjecture is\n$$\nI(\\rho^{AB})\\ge I(\\Phi_A(\\rho^{AB}))\n$$\n\nThe quantifiers range over all finite local dimensions, all normalized bases and their duals on $A$, and all density states on $A\\otimes B$.",
+      "id": "universal-inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ nA nB : ℕ, ∀ v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ),\n    (∀ i, star (v i) ⬝ᵥ v i = 1) →\n    (∀ i j, star (v i) ⬝ᵥ w j = if i = j then 1 else 0) →\n    ∀ ρ : XuObliqueDiscord.DensityState (Fin nA × Fin nB),\n      let M := CStarMatrix.ofMatrix.symm ρ.1\n      0 < XuObliqueDiscord.normalizer w M →\n        XuObliqueDiscord.mutualInformation (XuObliqueDiscord.operation v w M) ≤\n          XuObliqueDiscord.mutualInformation ρ.1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two local Hilbert spaces are finite-dimensional and complex. The input is positive semidefinite with trace one.",
+      "id": "density-and-dimensions",
+      "lean_fragment": "def XuObliqueDiscord.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $v_i$ form a basis of unit vectors on $A$, and the $w_i$ are its dual basis, so $\\langle v_i,w_j\\rangle=\\delta_{ij}$. The basis may be nonorthogonal.",
+      "id": "normalized-and-dual-bases",
+      "lean_fragment": "  ∀ nA nB : ℕ, ∀ v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ),\n    (∀ i, star (v i) ⬝ᵥ v i = 1) →\n    (∀ i j, star (v i) ⬝ᵥ w j = if i = j then 1 else 0) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $I(\\sigma)=S(\\operatorname{tr}_B\\sigma)+S(\\operatorname{tr}_A\\sigma)-S(\\sigma)$ and $S(\\sigma)=-\\operatorname{tr}(\\sigma\\log_2\\sigma)$, with zero eigenvalues contributing zero.",
+      "id": "entropy-and-marginals",
+      "lean_fragment": "/-- Trace out the left subsystem. -/\nnoncomputable def XuObliqueDiscord.partialTraceLeft {A B : Type*} [Fintype A]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, ρ (a, b) (a, d)\n\n/-- Trace out the right subsystem. -/\nnoncomputable def XuObliqueDiscord.partialTraceRight {A B : Type*} [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, ρ (a, b) (c, b)\n\n/-- Von Neumann entropy in nats. -/\nnoncomputable def XuObliqueDiscord.entropy {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : CStarMatrix ι ι ℂ) : ℝ :=\n  -(Matrix.trace (ρ * CFC.log ρ)).re\n\nnoncomputable def XuObliqueDiscord.mutualInformation {A B : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (ρ : CStarMatrix (A × B) (A × B) ℂ) : ℝ :=\n  XuObliqueDiscord.entropy (CStarMatrix.ofMatrix (XuObliqueDiscord.partialTraceRight ρ)) +\n    XuObliqueDiscord.entropy (CStarMatrix.ofMatrix (XuObliqueDiscord.partialTraceLeft ρ)) -\n    XuObliqueDiscord.entropy ρ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $K_i=|v_i\\rangle\\langle w_i|\\otimes I_B$, the operation of Eq. (13) is\n$$\n\\Phi_A(\\rho^{AB})=\n\\frac{\\sum_i K_i\\rho^{AB}K_i^\\dagger}\n     {\\operatorname{tr}_B\\!\\left[\\sum_i(\\langle w_i|\\otimes I_B)\\rho^{AB}(|w_i\\rangle\\otimes I_B)\\right]}\n$$",
+      "id": "normalized-oblique-operation",
+      "lean_fragment": "def XuObliqueDiscord.kraus {n : ℕ}\n    (v w : Module.Basis (Fin n) ℂ (Fin n → ℂ)) (i : Fin n) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  Matrix.vecMulVec (v i) (star (w i))\n\nnoncomputable def XuObliqueDiscord.rawOperation {nA nB : ℕ}\n    (v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) :\n    Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ :=\n  ∑ i, (XuObliqueDiscord.kraus v w i ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ)) * ρ *\n    (XuObliqueDiscord.kraus v w i ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ))ᴴ\n\n/-- The trace over B of the sum of dual-vector sandwiches in Eq. (13). -/\nnoncomputable def XuObliqueDiscord.normalizer {nA nB : ℕ}\n    (w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) : ℝ :=\n  (XuObliqueDiscord.partialTraceRight (∑ i,\n    (Matrix.replicateRow Unit (star (w i)) ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ)) * ρ *\n      (Matrix.replicateRow Unit (star (w i)) ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ))ᴴ) () ()).re\n\n/-- The matrix of the normalized local operation from Eq. (13). -/\nnoncomputable def XuObliqueDiscord.operation {nA nB : ℕ}\n    (v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) :\n    CStarMatrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ :=\n  CStarMatrix.ofMatrix ((XuObliqueDiscord.normalizer w ρ)⁻¹ •\n    XuObliqueDiscord.rawOperation v w ρ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator is the scalar trace over $B$ in Eq. (13). Lean quantifies over inputs with positive denominator and uses natural logarithms, which scale both sides of Eq. (22) by the same positive factor $\\log 2$.",
+      "id": "positive-normalizer-and-log-base",
+      "lean_fragment": "    ∀ ρ : XuObliqueDiscord.DensityState (Fin nA × Fin nB),\n      let M := CStarMatrix.ofMatrix.symm ρ.1\n      0 < XuObliqueDiscord.normalizer w M →\n        XuObliqueDiscord.mutualInformation (XuObliqueDiscord.operation v w M) ≤\n          XuObliqueDiscord.mutualInformation ρ.1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c02460adf6ebd7dd337335a19bfb51958a0c978f",
+  "reading": {
+    "en": {
+      "contribution": "This target expresses Xu’s universal inequality for complex density matrices, dual bases, partial-trace marginals and the local operation with the denominator of Eq. (13).",
+      "credit": "Jianwei Xu posed the conjecture in Oblique discord, arXiv:1506.00404v1, Section III, Eq. (22). The later two-qubit refutation is credited to the fixed TrureTuring declaration result.",
+      "motivation": "Equation (22) would make every mutual-information loss in Definition 4 nonnegative, supporting the proposed information-theoretic measure in Eq. (21).",
+      "statement": "Does every normalized oblique operation on subsystem $A$ weakly decrease the mutual information of a finite-dimensional bipartite quantum state $\\rho^{AB}$? Xu’s conjecture is\n$$\nI(\\rho^{AB})\\ge I(\\Phi_A(\\rho^{AB}))\n$$\n\nThe quantifiers range over all finite local dimensions, all normalized bases and their duals on $A$, and all density states on $A\\otimes B$.\n\nHere $I(\\sigma)=S(\\operatorname{tr}_B\\sigma)+S(\\operatorname{tr}_A\\sigma)-S(\\sigma)$ and $S(\\sigma)=-\\operatorname{tr}(\\sigma\\log_2\\sigma)$, with zero eigenvalues contributing zero. For $K_i=|v_i\\rangle\\langle w_i|\\otimes I_B$, the operation of Eq. (13) is\n$$\n\\Phi_A(\\rho^{AB})=\n\\frac{\\sum_i K_i\\rho^{AB}K_i^\\dagger}\n     {\\operatorname{tr}_B\\!\\left[\\sum_i(\\langle w_i|\\otimes I_B)\\rho^{AB}(|w_i\\rangle\\otimes I_B)\\right]}\n$$",
+      "title": "Xu’s oblique-discord conjecture on mutual information"
+    },
+    "zh": {
+      "contribution": "冻结题目把徐建伟的全称不等式写为关于复密度矩阵、归一化基及其对偶基、偏迹约化态和式 (13) 归一化局部操作的 Lean 命题。",
+      "credit": "原猜想由徐建伟在 arXiv:1506.00404v1 第 III 节式 (22) 提出。后续双量子比特否证归于 TrureTuring 固定声明 result。",
+      "motivation": "式 (22) 若成立，定义 4 中式 (21) 的每一项互信息损失都非负，从而保证作者提出的信息论度量非负。",
+      "statement": "对任意有限维双体量子态 $\\rho^{AB}$，在子系统 $A$ 上施加归一化斜基操作后，互信息是否总是不增？徐建伟的猜想是\n$$\nI(\\rho^{AB})\\ge I(\\Phi_A(\\rho^{AB}))\n$$\n\n量词遍及所有有限的局部维数、$A$ 上的所有归一化基及其对偶基、以及 $A\\otimes B$ 上的所有密度态。\n\n这里 $I(\\sigma)=S(\\operatorname{tr}_B\\sigma)+S(\\operatorname{tr}_A\\sigma)-S(\\sigma)$，且 $S(\\sigma)=-\\operatorname{tr}(\\sigma\\log_2\\sigma)$，零特征值对熵的贡献为零。记 $K_i=|v_i\\rangle\\langle w_i|\\otimes I_B$，原文式 (13) 的操作为\n$$\n\\Phi_A(\\rho^{AB})=\n\\frac{\\sum_i K_i\\rho^{AB}K_i^\\dagger}\n     {\\operatorname{tr}_B\\!\\left[\\sum_i(\\langle w_i|\\otimes I_B)\\rho^{AB}(|w_i\\rangle\\otimes I_B)\\right]}\n$$",
+      "title": "徐建伟的斜量子失谐互信息猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-162232-0810-XuObliqueDiscordMutualInformation",
+  "review_scope": {
+    "boundary_cases": "A zero-dimensional tensor product admits no trace-one matrix. Dimension one, singular states, and both orthonormal and nonorthogonal bases are covered.",
+    "correspondence": {
+      "conclusion": "For every operation and every state of that form, output mutual information is at most input mutual information.",
+      "correspondence": "The target expands Eq. (13) using adjoints and rectangular bra matrices, uses explicit partial traces for the marginals, and writes Eq. (22) with the output on the left of ≤. Positivity of the denominator follows from the dual basis spanning A. The natural logarithm scales both sides by ln 2.",
+      "definitions": "The normalized and dual bases and Eq. (13) come from §III, page 2. The partial-trace marginals and base-two entropy come from §II following Eq. (3).",
+      "hypotheses": "Both local spaces are finite and complex. The primary basis has unit vectors, its paired basis is biorthogonal, and the input is a positive semidefinite trace-one matrix.",
+      "reviewer": "site-review-R731NqaUnK_NFnvOAPIlnXi05C80_fKJY-xnNKFAUbk",
+      "scope": "This is the positive universal proposition posed in arXiv v1. The later two-qubit refutation is credited as an answer to this proposition. Section V also asks about physical effects and computations of measures.",
+      "source_statement": "Jianwei Xu, Oblique discord, arXiv:1506.00404v1, page 3, §III, Conjecture (22) after Definition 4 and Eq. (21). Section V repeats it as the second question."
+    },
+    "dependencies": "The frozen Lean target imports Mathlib and defines its own matrix operations and mutual information. The later proof wrapper imports the separately pinned TrureTuring result.",
+    "domains": "The dimensions range over naturals, each local Hilbert space is represented in finite complex coordinates, and states are density matrices on the tensor product.",
+    "nonvacuity": "The standard orthonormal basis and a rank-one product density matrix give normalizer one. For any dual basis its projectors sum to a positive definite matrix, so the normalizer is positive for every admissible density state.",
+    "preparer": "site-publication-c02460adf6ebd7dd337335a19bfb51958a0c978f",
+    "reviewer": "site-review-R731NqaUnK_NFnvOAPIlnXi05C80_fKJY-xnNKFAUbk",
+    "source_sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b",
+    "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jianwei Xu"
+    ],
+    "locator": "§III, p. 3, Conjecture (22) immediately after Definition 4 and Eq. (21). The operation and its normalization are defined by Eq. (13) on p. 2. The first paragraph of §II and the text following Eq. (3), pp. 1–2, give the dimensions and entropy convention. §V, p. 3, repeats the conjecture as its second question.",
+    "path": "README.md",
+    "prior_credit": "Jianwei Xu posed Conjecture (22) in arXiv:1506.00404v1. TrureTuring’s fixed Lean declaration D5.S3.Quantum.Information.ObliqueDiscordMutualInformationRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the universal inequality with a two-qubit counterexample.",
+    "revision": "c02460adf6ebd7dd337335a19bfb51958a0c978f",
+    "sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b"
+  },
+  "source_digest": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b",
+  "sources": {
+    "README.md": {
+      "sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators CStarAlgebra Classical ComplexOrder Kronecker Matrix MatrixOrder\n\n/-- Positive semidefinite complex matrices of trace one. -/\ndef XuObliqueDiscord.DensityState (ι : Type*) [Fintype ι] [DecidableEq ι] :=\n  {ρ : CStarMatrix ι ι ℂ // 0 ≤ ρ ∧ Matrix.trace ρ = 1}\n\n/-- Trace out the left subsystem. -/\nnoncomputable def XuObliqueDiscord.partialTraceLeft {A B : Type*} [Fintype A]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix B B ℂ :=\n  fun b d => ∑ a, ρ (a, b) (a, d)\n\n/-- Trace out the right subsystem. -/\nnoncomputable def XuObliqueDiscord.partialTraceRight {A B : Type*} [Fintype B]\n    (ρ : Matrix (A × B) (A × B) ℂ) : Matrix A A ℂ :=\n  fun a c => ∑ b, ρ (a, b) (c, b)\n\n/-- Von Neumann entropy in nats. -/\nnoncomputable def XuObliqueDiscord.entropy {ι : Type*} [Fintype ι] [DecidableEq ι]\n    (ρ : CStarMatrix ι ι ℂ) : ℝ :=\n  -(Matrix.trace (ρ * CFC.log ρ)).re\n\nnoncomputable def XuObliqueDiscord.mutualInformation {A B : Type*}\n    [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]\n    (ρ : CStarMatrix (A × B) (A × B) ℂ) : ℝ :=\n  XuObliqueDiscord.entropy (CStarMatrix.ofMatrix (XuObliqueDiscord.partialTraceRight ρ)) +\n    XuObliqueDiscord.entropy (CStarMatrix.ofMatrix (XuObliqueDiscord.partialTraceLeft ρ)) -\n    XuObliqueDiscord.entropy ρ\n\ndef XuObliqueDiscord.kraus {n : ℕ}\n    (v w : Module.Basis (Fin n) ℂ (Fin n → ℂ)) (i : Fin n) :\n    Matrix (Fin n) (Fin n) ℂ :=\n  Matrix.vecMulVec (v i) (star (w i))\n\nnoncomputable def XuObliqueDiscord.rawOperation {nA nB : ℕ}\n    (v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) :\n    Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ :=\n  ∑ i, (XuObliqueDiscord.kraus v w i ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ)) * ρ *\n    (XuObliqueDiscord.kraus v w i ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ))ᴴ\n\n/-- The trace over B of the sum of dual-vector sandwiches in Eq. (13). -/\nnoncomputable def XuObliqueDiscord.normalizer {nA nB : ℕ}\n    (w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) : ℝ :=\n  (XuObliqueDiscord.partialTraceRight (∑ i,\n    (Matrix.replicateRow Unit (star (w i)) ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ)) * ρ *\n      (Matrix.replicateRow Unit (star (w i)) ⊗ₖ (1 : Matrix (Fin nB) (Fin nB) ℂ))ᴴ) () ()).re\n\n/-- The matrix of the normalized local operation from Eq. (13). -/\nnoncomputable def XuObliqueDiscord.operation {nA nB : ℕ}\n    (v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ))\n    (ρ : Matrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ) :\n    CStarMatrix (Fin nA × Fin nB) (Fin nA × Fin nB) ℂ :=\n  CStarMatrix.ofMatrix ((XuObliqueDiscord.normalizer w ρ)⁻¹ •\n    XuObliqueDiscord.rawOperation v w ρ)\n\n/-- Jianwei Xu, Oblique discord, arXiv:1506.00404v1, Conjecture (22). -/\ndef wishpool_target_prop : Prop :=\n  ∀ nA nB : ℕ, ∀ v w : Module.Basis (Fin nA) ℂ (Fin nA → ℂ),\n    (∀ i, star (v i) ⬝ᵥ v i = 1) →\n    (∀ i j, star (v i) ⬝ᵥ w j = if i = j then 1 else 0) →\n    ∀ ρ : XuObliqueDiscord.DensityState (Fin nA × Fin nB),\n      let M := CStarMatrix.ofMatrix.symm ρ.1\n      0 < XuObliqueDiscord.normalizer w M →\n        XuObliqueDiscord.mutualInformation (XuObliqueDiscord.operation v w M) ≤\n          XuObliqueDiscord.mutualInformation ρ.1\n",
+    "state": "preparing",
+    "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
+  },
+  "target_id": "proposition"
+}
