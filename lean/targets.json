@@ -24,6 +24,30 @@
           "value": "若不等式成立，式 (21) 中每一项互信息损失都会非负，从而保证所提信息论斜量子失谐普遍非负。固定的双量子比特反例表明，式 (13) 的归一化操作可以增加互信息，使对应的损失项严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "A zero-dimensional tensor product admits no trace-one matrix. Dimension one, singular states, and both orthonormal and nonorthogonal bases are covered.",
+        "correspondence": {
+          "conclusion": "For every operation and every state of that form, output mutual information is at most input mutual information.",
+          "correspondence": "The target expands Eq. (13) using adjoints and rectangular bra matrices, uses explicit partial traces for the marginals, and writes Eq. (22) with the output on the left of ≤. Positivity of the denominator follows from the dual basis spanning A. The natural logarithm scales both sides by ln 2.",
+          "definitions": "The normalized and dual bases and Eq. (13) come from §III, page 2. The partial-trace marginals and base-two entropy come from §II following Eq. (3).",
+          "hypotheses": "Both local spaces are finite and complex. The primary basis has unit vectors, its paired basis is biorthogonal, and the input is a positive semidefinite trace-one matrix.",
+          "reviewer": "site-review-R731NqaUnK_NFnvOAPIlnXi05C80_fKJY-xnNKFAUbk",
+          "scope": "This is the positive universal proposition posed in arXiv v1. The later two-qubit refutation is credited as an answer to this proposition. Section V also asks about physical effects and computations of measures.",
+          "source_statement": "Jianwei Xu, Oblique discord, arXiv:1506.00404v1, page 3, §III, Conjecture (22) after Definition 4 and Eq. (21). Section V repeats it as the second question."
+        },
+        "dependencies": "The frozen Lean target imports Mathlib and defines its own matrix operations and mutual information. The later proof wrapper imports the separately pinned TrureTuring result.",
+        "domains": "The dimensions range over naturals, each local Hilbert space is represented in finite complex coordinates, and states are density matrices on the tensor product.",
+        "evidence": {
+          "audit_sha256": "f6e3bdb755ae452a8fa45fa636ddfb1a195fd77e6b62e4e2a146d0c847afee41",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1f7af064059fc6bbc0442ff6b1c2419c3538d7ac6a2f5a3e72337da3ded45164"
+        },
+        "nonvacuity": "The standard orthonormal basis and a rank-one product density matrix give normalizer one. For any dual basis its projectors sum to a positive definite matrix, so the normalizer is positive for every admissible density state.",
+        "preparer": "site-publication-c02460adf6ebd7dd337335a19bfb51958a0c978f",
+        "reviewer": "site-review-R731NqaUnK_NFnvOAPIlnXi05C80_fKJY-xnNKFAUbk",
+        "source_sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b",
+        "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
+      },
       "source": {
         "authors": [
           "Jianwei Xu"
@@ -34,7 +58,7 @@
         "revision": "c02460adf6ebd7dd337335a19bfb51958a0c978f",
         "sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
     }
   }
