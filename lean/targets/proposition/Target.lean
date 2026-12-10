@@ -29,7 +29,7 @@ noncomputable def XuObliqueDiscord.mutualInformation {A B : Type*}
     XuObliqueDiscord.entropy (CStarMatrix.ofMatrix (XuObliqueDiscord.partialTraceLeft ρ)) -
     XuObliqueDiscord.entropy ρ
 
-def XuObliqueDiscord.kraus {n : ℕ}
+noncomputable def XuObliqueDiscord.kraus {n : ℕ}
     (v w : Module.Basis (Fin n) ℂ (Fin n → ℂ)) (i : Fin n) :
     Matrix (Fin n) (Fin n) ℂ :=
   Matrix.vecMulVec (v i) (star (w i))
