@@ -24,6 +24,30 @@
           "value": "若不等式成立，式 (21) 中每一项互信息损失都会非负，从而保证所提信息论斜量子失谐普遍非负。固定的双量子比特反例表明，式 (13) 的归一化操作可以增加互信息，使对应的损失项严格为负。"
         }
       },
+      "review": {
+        "boundary_cases": "Dimension zero has no trace-one input. Dimension one, orthonormal bases, equality cases and states with zero eigenvalues all remain in scope. CFC entropy uses the zero spectral contribution.",
+        "correspondence": {
+          "conclusion": "The output mutual information is at most the input mutual information, in the same direction as the source. Equality is permitted and proof of the negation is a valid resolution of the conjecture.",
+          "correspondence": "Choose orthonormal coordinates of both finite Hilbert spaces to identify their operators with complex matrices. The inner products, Kraus sandwiches, trace over B and partial traces are preserved. Multiplying bit entropy by log 2 gives the Lean natural-log expression.",
+          "definitions": "The frozen definitions implement density matrices, finite partial traces, von Neumann entropy in nats, mutual information, rank-one oblique factors, their sum of sandwiches and the scalar normalization of Eq. (13).",
+          "hypotheses": "The target ranges over finite complex subsystems, bases of unit vectors and their biorthogonal duals on A, and positive semidefinite trace-one input matrices. The dual basis spans A and guarantees a positive normalizer on every physical input.",
+          "reviewer": "site-review-Q5Ukvu2MDba71EMinFSKDDceIs5-cwG9dqWso74UCBg",
+          "scope": "The full bipartite universal inequality is frozen, with the preprint’s attribution and conjecture classification. Definition 4 gives its motivation. Section V questions one and three concern independent physical phenomena and calculation methods and are recorded as other source questions.",
+          "source_statement": "Page 3, Section III, Conjecture (22) of arXiv:1506.00404v1 asserts I(input) >= I(normalized oblique output) for any operation of Eq. (13) and any bipartite quantum state. The second question of Section V repeats it."
+        },
+        "dependencies": "Target.lean imports Mathlib only. The frozen repair adds noncomputable to the existing kraus definition. The separate proof candidate imports the pinned TrureTuring declaration and uses its exact universal negation; formal admission and proof verification are assigned to CI.",
+        "domains": "All finite dimensions are indexed by Fin nA and Fin nB over the complex field. Matrix-order positivity and trace one characterize the input, and the normalized output is a density matrix by positivity and the trace identity.",
+        "evidence": {
+          "audit_sha256": "d2a278983e81796cc00c3887de3836a341fc294fad229dd72d67bf1f02c56a6c",
+          "owner_pull_request": 2,
+          "proposal_sha256": "3d52aecf72c7b134568adf09e64c4e3ac8c70e6f373cfec12300cd358efc0406"
+        },
+        "nonvacuity": "Coordinate bases with ordinary density states are admissible. The fixed upstream result uses dimensions two and two, an explicit normalized oblique basis and its dual, a pure input and the strictly positive denominator 17/26.",
+        "preparer": "site-publication-8c221e962635bfd4dfc5b843439fddfa370d0b22",
+        "reviewer": "site-review-Q5Ukvu2MDba71EMinFSKDDceIs5-cwG9dqWso74UCBg",
+        "source_sha256": "c7ecef9705be5d4c813b085a9a361142bacfa81aa076823fa1260f6dd0a57557",
+        "target_digest": "0f0298f0231cc574c138212eff2042535c94de927fcde4bc3e9320de4a34413f"
+      },
       "source": {
         "authors": [
           "Jianwei Xu"
@@ -34,7 +58,7 @@
         "revision": "8c221e962635bfd4dfc5b843439fddfa370d0b22",
         "sha256": "c7ecef9705be5d4c813b085a9a361142bacfa81aa076823fa1260f6dd0a57557"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0f0298f0231cc574c138212eff2042535c94de927fcde4bc3e9320de4a34413f"
     }
   }
