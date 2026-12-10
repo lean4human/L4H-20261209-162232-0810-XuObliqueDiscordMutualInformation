@@ -31,11 +31,11 @@
         "locator": "§III, p. 3, Conjecture (22) immediately after Definition 4 and Eq. (21). The operation and its normalization are defined by Eq. (13) on p. 2. The first paragraph of §II and the text following Eq. (3), pp. 1–2, give the dimensions and entropy convention. §V, p. 3, repeats the conjecture as its second question.",
         "path": "README.md",
         "prior_credit": "Jianwei Xu posed Conjecture (22) in arXiv:1506.00404v1. TrureTuring’s fixed Lean declaration D5.S3.Quantum.Information.ObliqueDiscordMutualInformationRefutation.result at 0bfd2147cbda680ea2e9b4872abf86ad8ca7d1e5 refutes the universal inequality with a two-qubit counterexample.",
-        "revision": "c02460adf6ebd7dd337335a19bfb51958a0c978f",
-        "sha256": "14060695116b0a2769052d8f6fc4f8ff83dd24fd5d56f2db82c87d5cd7dd592b"
+        "revision": "8c221e962635bfd4dfc5b843439fddfa370d0b22",
+        "sha256": "c7ecef9705be5d4c813b085a9a361142bacfa81aa076823fa1260f6dd0a57557"
       },
       "state": "preparing",
-      "target_digest": "c23ca98f6ee21d0f2c89a8d5dd087e9e423527d9b40fd0aa1ab453f86941c71e"
+      "target_digest": "0f0298f0231cc574c138212eff2042535c94de927fcde4bc3e9320de4a34413f"
     }
   }
 }
