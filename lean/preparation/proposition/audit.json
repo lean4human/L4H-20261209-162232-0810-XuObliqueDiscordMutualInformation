@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "If either dimension is zero the matrix has trace zero, so the density-state subtype is empty. A one-dimensional factor and singular states remain admissible.",
+      "clause": "finite-density-domain",
+      "conclusion": "The conclusion applies the mutual-information comparison to every admissible density operator, including mixed and pure states.",
+      "definitions": "The subtype contains complex CStarMatrix values satisfying matrix-order nonnegativity and complex trace equal to one.",
+      "dependencies": "Mathlib finite complex matrices, CStarMatrix order and Matrix.trace supply the representation of quantum states.",
+      "hypotheses": "A finite-dimensional complex Hilbert space admits orthonormal coordinates, so the density-operator conditions become positive semidefiniteness and trace one.",
+      "nonvacuity": "The scalar identity density in dimension one is a legitimate state, and the archived disproof uses a genuine two-qubit pure density state.",
+      "quantifiers": "The final proposition universally binds both natural-number dimensions and every density state on their finite product index set.",
+      "scope_and_credit": "Xu, arXiv v1, Section II on pages 1–2 fixes the finite complex bipartite Hilbert spaces. The target represents the corresponding state space.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Orthonormal bases satisfy these hypotheses as a special case. The duality condition allows oblique bases and requires genuine linear independence.",
+      "clause": "unit-basis-and-dual",
+      "conclusion": "Each such normalized basis and its dual determines the local operation whose output is compared with the input in the target.",
+      "definitions": "The Hermitian coordinate pairing star (v i) dot w j is the complex inner product in the paper; the declared equality is the Kronecker delta.",
+      "dependencies": "Module.Basis models a genuine basis, while star and the matrix dot product implement conjugation and Hermitian pairing over the complex field.",
+      "hypotheses": "The first implication requires squared norm one for each v_i and the second imposes biorthogonality with w_j. The dual basis need not have unit norm.",
+      "nonvacuity": "A standard coordinate basis is valid in every positive dimension. The fixed witness uses a normalized nonorthogonal basis and its biorthogonal dual in dimension two.",
+      "quantifiers": "Both bases range over all indexed complex Module.Basis objects of the local dimension, with every index constrained by normalization and every pair by duality.",
+      "scope_and_credit": "These are precisely the normalized basis and unique dual described immediately before Eq. (13) on page 2 of Xu v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero eigenvalues are retained through the zero spectral contribution; the target permits rank-deficient and pure states without a full-rank condition.",
+      "clause": "entropy",
+      "conclusion": "Multiplying the paper entropy in bits by the positive constant log 2 gives the Lean entropy in nats, so both information values scale equally.",
+      "definitions": "The real part of the negative trace of rho times CFC.log rho is the von Neumann entropy in nats through the spectral functional calculus.",
+      "dependencies": "Mathlib CFC.log, matrix multiplication, trace and Complex.re provide the finite-dimensional entropy expression.",
+      "hypotheses": "For a positive semidefinite trace-one matrix its eigenvalues are nonnegative real numbers and the spectral contribution at zero is zero.",
+      "nonvacuity": "Pure states have zero global entropy and mixed states may have positive entropy. Both occur among the inputs and outputs in the fixed counterexample.",
+      "quantifiers": "The entropy definition is uniform for every finite matrix index type and is applied to the full state and both reduced states.",
+      "scope_and_credit": "The entropy convention follows Eq. (3) in Section II, pages 1–2, of Xu v1. The base change preserves the sign of Eq. (22).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When a subsystem has dimension one the corresponding marginal entropy is zero and the information is zero. Singular marginals are included.",
+      "clause": "mutual-information",
+      "conclusion": "The quantity in the inequality is S(A) + S(B) minus S(AB) for both states, exactly the information quantity in the conjecture.",
+      "definitions": "partialTraceRight sums equal B indices to form the A marginal, and partialTraceLeft sums equal A indices to form the B marginal. Their entropies are added and full entropy subtracted.",
+      "dependencies": "The local finite summations implement actual matrix partial traces, and CStarMatrix.ofMatrix transports these matrices to the entropy function.",
+      "hypotheses": "The target supplies an input density state and the normalized positive output. Partial traces of those density operators again have trace one and are positive semidefinite.",
+      "nonvacuity": "The expression is defined on product and entangled states, and the upstream two-qubit witness has different mutual information before and after the operation.",
+      "quantifiers": "For every finite bipartite matrix, both finite subsystem index types are implicit parameters of the two partial traces and mutualInformation.",
+      "scope_and_credit": "Xu defines mutual information after Eq. (3) in Section II and repeats the bipartite entropy sum in Definition 4 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each summand is positive semidefinite for a positive semidefinite input, even when the rank-one local factors are oblique or the input is singular.",
+      "clause": "oblique-operation-numerator",
+      "conclusion": "rawOperation is the sum of K_i rho K_i dagger, giving exactly the numerator before division by the source normalizing trace.",
+      "definitions": "vecMulVec constructs the outer product of v_i and the conjugate of w_i. The Kronecker product with the identity acts on the bipartite state, and conjugate transpose provides K_i dagger.",
+      "dependencies": "Mathlib vecMulVec, Kronecker product, matrix multiplication, conjugate transpose and finite summation implement the numerator.",
+      "hypotheses": "The outer products use the specified unit vectors and biorthogonal dual vectors. Orthogonality of v_i is unnecessary.",
+      "nonvacuity": "For the coordinate orthonormal basis the formula is ordinary local dephasing. The archived two-dimensional oblique basis supplies a further valid instance.",
+      "quantifiers": "The Kraus sum runs over every index of an arbitrary normalized basis of A at each pair of finite local dimensions.",
+      "scope_and_credit": "Eq. (13) on page 2 of Xu v1 uses the same outer products and their adjoints. The added noncomputable modifier preserves the mathematical expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The explicit positivity condition keeps the normalization in its physical domain. Dimension zero cannot carry a trace-one input, and no full-rank input condition is imposed.",
+      "clause": "normalization",
+      "conclusion": "The inverse real scalar times rawOperation is the normalized state with positive semidefinite matrix and trace one, exactly the quotient in Eq. (13).",
+      "definitions": "Each replicateRow Unit of star w_i is a bra. Tensoring it with the B identity, sandwiching rho, summing and tracing B leaves a one-by-one matrix whose real entry is the scalar denominator.",
+      "dependencies": "Rectangular matrix multiplication, partialTraceRight, Complex.re and inverse scalar multiplication represent the trace and normalized matrix.",
+      "hypotheses": "Because the v_i have norm one, the trace of the raw output equals this denominator. The dual basis spans A, so the sum of its rank-one projectors is positive definite in positive dimension.",
+      "nonvacuity": "For a coordinate basis the denominator is one on every density state. For the fixed two-qubit witness it is 17/26, strictly positive.",
+      "quantifiers": "Every admissible input and dual basis produces a scalar normalizer depending on that input, and every such normalized operation enters the universal assertion.",
+      "scope_and_credit": "The scalar trace in Eq. (13), page 2, is over B after the dual-vector sandwiches. The frozen numerator and denominator respect Xu’s state-dependent normalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No trace-one density state exists on an empty tensor product. On a nonempty product the strictly positive denominator follows from the complete dual basis.",
+      "clause": "normalizer-domain-and-log-scale",
+      "conclusion": "The positive scalar factor log 2 converts both bit-valued mutual informations to nats, preserving the weak inequality as well as a strict violation.",
+      "definitions": "The denominator is the real trace of positive dual-vector sandwiches and the entropy convention uses the natural logarithm in the functional calculus.",
+      "dependencies": "The target uses only Mathlib for the normalizer, inverse and real logarithmic entropy; the upstream witness establishes its trace condition.",
+      "hypotheses": "For genuine dual vectors the sum of their projectors is positive definite and its tensor with the B identity has strictly positive expectation in every trace-one positive state.",
+      "nonvacuity": "All coordinate-basis states satisfy the trace condition and the fixed counterexample explicitly establishes the positive denominator 17/26.",
+      "quantifiers": "The positivity implication is within the universal quantification over all dimensions, bases and density states, yielding a comparison for every defined normalized operation.",
+      "scope_and_credit": "The domain clarification follows Eq. (13) and the conversion follows the entropy convention after Eq. (3) in the fixed preprint.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed. The statement covers every positive finite dimension, including dimension one, and includes pure, mixed and singular density states.",
+      "clause": "conjecture-22",
+      "conclusion": "The Lean conclusion puts the output on the left of less-than-or-equal and the input on its right, matching the paper’s input greater-than-or-equal to output.",
+      "definitions": "The two quantities are the input and output von Neumann mutual informations using the same entropy function and actual partial traces.",
+      "dependencies": "The frozen target imports Mathlib and expresses the proposition directly. The separate fixed upstream result supplies a candidate proof of its negation.",
+      "hypotheses": "The normalized operation is determined by Eq. (13), with the unit basis, dual basis, density and normalization hypotheses as detailed by the preceding clauses.",
+      "nonvacuity": "The recorded two-qubit counterexample establishes a strict increase subject to all hypotheses, so its negation addresses the entire universal conjecture.",
+      "quantifiers": "The proposition binds all natural-number local dimensions, all complex normalized bases and biorthogonal duals, and all trace-one positive states with positive normalizer.",
+      "scope_and_credit": "Jianwei Xu posed Conjecture (22) after Definition 4 on page 3 of arXiv:1506.00404v1. Section V question two repeats it, and the later TrureTuring result is separately credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3d52aecf72c7b134568adf09e64c4e3ac8c70e6f373cfec12300cd358efc0406",
+  "repository": "lean4human/L4H-20261209-162232-0810-XuObliqueDiscordMutualInformation",
+  "reviewer_operation": "site-review-Q5Ukvu2MDba71EMinFSKDDceIs5-cwG9dqWso74UCBg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The eight anchored clauses jointly cover the whole requested statement of Eq. (22), including all finite dimensions and density states, normalized bases and duality, both entropy and partial traces, the entire numerator and scalar denominator of Eq. (13), domain positivity, the equivalent logarithm convention and the weak inequality direction. Section II establishes the state-space and entropy conventions, Section III defines the operation and poses the conjecture, and Section V repeats it as question two. For the positive-dimensional physical state space the denominator is positive by completeness of the dual basis, so the explicit domain premise preserves every source instance. The first and third questions of Section V are recorded independently. The preprint poses Eq. (22) and TrureTuring provides the later refutation.",
+  "source_digest": "c7ecef9705be5d4c813b085a9a361142bacfa81aa076823fa1260f6dd0a57557",
+  "target_id": "proposition"
+}
